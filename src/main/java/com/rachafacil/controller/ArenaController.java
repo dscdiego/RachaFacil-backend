@@ -99,7 +99,8 @@ public class ArenaController {
     // ── Helper ──────────────────────────────────────────────────────────────
 
     private Long getUsuarioId(UserDetails userDetails) {
-        Usuario usuario = usuarioRepository.findByEmail(userDetails.getUsername())
+        String email = userDetails.getUsername().split("\\|")[0];
+        Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado"));
         return usuario.getId();
     }

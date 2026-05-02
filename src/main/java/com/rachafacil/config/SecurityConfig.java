@@ -46,13 +46,10 @@ public class SecurityConfig {
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // Rotas públicas
                 .requestMatchers(HttpMethod.POST, "/api/auth/**").permitAll()
                 .requestMatchers(HttpMethod.GET,  "/api/arenas").permitAll()
                 .requestMatchers(HttpMethod.GET,  "/api/arenas/{id}").permitAll()
-                // Rotas do proprietário
                 .requestMatchers("/api/proprietario/**").hasRole("PROPRIETARIO")
-                // Demais rotas autenticadas
                 .anyRequest().authenticated()
             )
             .authenticationProvider(authenticationProvider())
@@ -64,7 +61,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(allowedOrigins));
+        config.setAllowedOriginPatterns(List.of("*"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);

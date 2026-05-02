@@ -37,4 +37,10 @@ public class AuthController {
             @Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));
     }
+
+    @PostMapping("/proprietario/login")
+    public ResponseEntity<AuthResponse> loginProprietario(
+            @Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.loginProprietario(request));
+    }
 }

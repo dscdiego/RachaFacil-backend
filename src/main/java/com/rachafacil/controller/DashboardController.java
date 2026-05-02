@@ -30,7 +30,8 @@ public class DashboardController {
     public ResponseEntity<DashboardResponse> getDashboard(
             @AuthenticationPrincipal UserDetails userDetails) {
 
-        Usuario proprietario = usuarioRepository.findByEmail(userDetails.getUsername())
+        String email = userDetails.getUsername().split("\\|")[0];
+        Usuario proprietario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Proprietário não encontrado"));
 
         Long proprietarioId = proprietario.getId();
